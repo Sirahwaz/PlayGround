@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d12">
+  <title>PATCHWORK — Build in the terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Patchwork home"><span class="brand-mark">&gt;_</span><span>patchwork<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label"><span class="live-dot"></span> LOCAL WORKSPACE <span class="slash">/</span> <span id="workspaceName">tiny-tasks</span></div>
+      <div class="top-actions"><span class="save-state"><span class="save-icon">●</span> AUTO-SAVED</span><button id="resetButton" class="icon-button" title="Reset campaign" aria-label="Reset campaign">↻</button><div class="avatar">JD</div></div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-label">YOUR DESK</div>
+        <button class="nav-item active"><span class="nav-icon">⌘</span> Terminal <span class="nav-status"></span></button>
+        <div class="side-label projects-label">PROJECTS <button class="plus-button" title="Projects">+</button></div>
+        <button class="project-item selected"><span class="project-symbol">▧</span><span id="projectTitle">tiny-tasks</span><span class="project-dot"></span></button>
+        <div class="side-spacer"></div>
+        <div class="rep-card"><div class="rep-head"><span>REPUTATION</span><span id="repValue">00</span></div><div class="rep-track"><span id="repBar"></span></div><p>Small launches. Big energy.</p></div>
+        <div class="profile"><div class="avatar large">JD</div><div><strong>junior dev</strong><small>independent builder</small></div><span class="profile-menu">···</span></div>
+      </aside>
+
+      <main class="main-area">
+        <section class="mission-strip">
+          <div class="mission-index"><span class="eyebrow">CLIENT REQUEST <span id="jobIndex">01 / 04</span></span><h1 id="jobTitle">A tiny task app.</h1><p id="jobBrief">“I keep forgetting the little things. Make them impossible to miss.”</p></div>
+          <div class="mission-reward"><span class="eyebrow">CONTRACT PAYOUT</span><strong><span id="reward">$240</span><small> + reputation</small></strong><div class="deadline"><span>◷</span> <span id="deadline">3 days left</span></div></div>
+          <div class="mission-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card"><span class="art-check">✓</span><span class="art-line"></span><span class="art-line short"></span><span class="art-plus">+</span></div><span class="spark spark-a">✳</span><span class="spark spark-b">·</span></div>
+        </section>
+
+        <section class="workbench">
+          <div class="terminal-column">
+            <div class="panel-heading"><div class="heading-left"><span class="terminal-glyph">⌁</span><div><h2>Terminal</h2><span class="subheading">bash · ~/projects/<span id="crumbName">tiny-tasks</span></span></div></div><div class="window-controls"><i></i><i></i><i></i></div></div>
+            <div id="terminalOutput" class="terminal-output" role="log" aria-live="polite"></div>
+            <form id="commandForm" class="command-form" autocomplete="off"><label for="commandInput" class="prompt"><span class="prompt-user">junior@patchwork</span><span class="prompt-path">:~/projects/<span id="promptName">tiny-tasks</span>$</span></label><div class="input-row"><span class="input-chevron">›</span><input id="commandInput" type="text" spellcheck="false" placeholder="type a command..." aria-label="Terminal command"><button class="run-button" type="submit" aria-label="Run command">↵</button></div></form>
+            <div class="terminal-footer"><span><kbd>↑</kbd><kbd>↓</kbd> history</span><span><kbd>Tab</kbd> autocomplete</span><span class="connection"><i></i> sandboxed</span></div>
+          </div>
+
+          <aside class="right-column">
+            <section class="task-panel panel"><div class="panel-title"><div><span class="eyebrow">SPRINT BOARD</span><h2>Build checklist</h2></div><span id="progressCount" class="count-pill">0 / 2</span></div><div id="taskList" class="task-list"></div><div class="hint-box"><span class="hint-icon">✦</span><div><strong>Builder's note</strong><p id="hintText">Start with <code>help</code> to see what's in your toolkit.</p></div></div><button id="nextButton" class="next-button" hidden>Next contract <span>→</span></button></section>
+            <section class="source-panel panel"><div class="source-head"><div><span class="eyebrow">LIVE PREVIEW</span><h2>src/app.js</h2></div><span id="sourceState" class="source-state">UNSAVED</span></div><pre class="code-preview"><code id="codePreview"><span class="code-comment">// your app will take shape here</span>
+<span class="code-muted">// use `code add &lt;feature&gt;` to get started</span>
+
+<span class="code-purple">const</span> <span class="code-blue">app</span> = {
+  <span class="code-key">name</span>: <span class="code-green">'untitled'</span>,
+  <span class="code-key">status</span>: <span class="code-green">'waiting for code'</span>
+};</code></pre><div class="source-foot"><span><i class="source-dot"></i> JavaScript</span><span id="lineCount">6 lines</span></div></section>
+          </aside>
+        </section>
+        <footer class="statusbar"><span><i class="status-led"></i> SYSTEM READY</span><span id="clockText">DAY 01 · 09:00 AM</span><span>NODE <b>v22.4</b></span><span class="status-right">MADE FOR THE SMALL &amp; MIGHTY <span>✳</span></span></footer>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
