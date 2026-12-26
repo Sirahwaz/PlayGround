@@ -96,6 +96,19 @@
     if(state.shipped){line('This contract has already shipped!','muted');return;}
     if(!state.built){line('Nothing to ship yet. Get a green test run, then `build` first.','error');return;}
     state.shipped=true;const onTime=state.hoursLeft>0;const grade=onTime?(state.hoursLeft>current().hours*.48?'A':'B'):'C';const earnedRep=grade==='A'?18:grade==='B'?12:6;state.rep=Math.min(100,state.rep+earnedRep);state.cash+=current().reward;line(`🚀 Shipped ${current().slug} to production!`,'success');line(`  Contract paid $${current().reward} · grade ${grade} · +${earnedRep} reputation.`,'success');line(onTime?'  Your client is already sharing it with friends.':'  A little past deadline, but shipped is better than perfect.','muted');blank();line(state.job===jobs.length-1?'Campaign complete! You built a whole studio from scratch.':'Your next client is ready when you are. Click “Next contract” to continue.','info');
+    if(state.job===jobs.length-1)showVictory();
+  }
+  function showVictory(){
+    $('victoryContracts').textContent=String(jobs.length).padStart(2,'0');
+    $('victoryCash').textContent=`$${state.cash}`;
+    $('victoryRep').textContent=String(state.rep).padStart(2,'0');
+    $('victoryModal').hidden=false;
+  }
+  function closeVictory(){ $('victoryModal').hidden=true; }
+  function resetCampaign(){
+    state=freshState();output.replaceChildren();render();
+    closeVictory();
+    printLines([{text:'Fresh workspace created. Ready when you are, builder.',kind:'success'},{text:'Type `help` to get started.',kind:'muted'}]);input.focus();
   }
   function status(){const j=current();line(`${j.slug} · ${state.features.length}/${j.features.length} features · ${state.fixes.length}/${j.fixes.length} fixes`,'info');line(`Tests: ${state.tests?'PASS':'not run'} · Build: ${state.built?'READY':'not built'} · Contract: ${state.shipped?'SHIPPED':'active'}`,'normal');line(`Time remaining: ${Math.floor(state.hoursLeft)}h · payout: $${j.reward} · reputation: ${state.rep}`,'muted');}
   function execute(raw){const command=raw.trim();if(!command)return;history.push(command);historyIndex=history.length;cmdLine(command);const bits=command.toLowerCase().split(/\s+/);const base=bits[0];
@@ -120,6 +133,10 @@
     if(state.job>=jobs.length-1){toast('You completed the whole campaign. You are the app maker now.');return;}
     state.job++;const j=current();state.features=[];state.fixes=[];state.hoursLeft=j.hours;state.elapsed=0;state.tests=false;state.built=false;state.shipped=false;output.replaceChildren();render();printLines([{text:`New contract unlocked · ${j.slug}`,kind:'info'},{text:j.brief},{text:'Read `brief.md`, then check your sprint board. You’ve got this.',kind:'muted'}]);toast('New client joined your studio.');input.focus();
   });
-  $('resetButton').addEventListener('click',()=>{if(!confirm('Reset your campaign and start over? Your saved progress will be erased.'))return;state=freshState();output.replaceChildren();render();printLines([{text:'Fresh workspace created. Ready when you are, builder.',kind:'success'},{text:'Type `help` to get started.',kind:'muted'}]);input.focus();});
+  $('resetButton').addEventListener('click',()=>{if(!confirm('Reset your campaign and start over? Your saved progress will be erased.'))return;resetCampaign();});
+  $('closeVictory').addEventListener('click',closeVictory);
+  $('victoryReset').addEventListener('click',resetCampaign);
+  $('victoryModal').addEventListener('click',event=>{if(event.target===event.currentTarget)closeVictory();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('victoryModal').hidden)closeVictory();});
   boot();
 })();
